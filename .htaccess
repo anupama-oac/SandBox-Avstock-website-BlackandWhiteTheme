@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. Permanent redirect for direct /index.html requests to / (homepage canonicalization)
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html(\?[^\ ]*)?\ HTTP/ [NC]
+    RewriteRule ^index\.html$ https://www.avstock.aero/ [R=301,L,QSA]
+
+    # 2. Permanent redirect from non-www (avstock.aero) to www (www.avstock.aero), preserving path & query
+    RewriteCond %{HTTP_HOST} ^avstock\.aero$ [NC]
+    RewriteRule ^(.*)$ https://www.avstock.aero/$1 [R=301,L,QSA]
+
+    # 3. Permanent redirect from HTTP to HTTPS, preserving path & query
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://www.avstock.aero/$1 [R=301,L,QSA]
+</IfModule>

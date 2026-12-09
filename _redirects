@@ -1,0 +1,4 @@
+# Cloudflare Pages / Netlify 301 Permanent Redirects
+/index.html  https://www.avstock.aero/  301!
+http://avstock.aero/*  https://www.avstock.aero/:splat  301!
+https://avstock.aero/*  https://www.avstock.aero/:splat  301!
